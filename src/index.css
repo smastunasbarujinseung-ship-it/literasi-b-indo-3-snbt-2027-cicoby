@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #060b19;
+  --bg-surface: #0b1326;
+  --bg-surface-elevated: #0f1a33;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --accent-cyan: #22d3ee;
+  --accent-blue: #3b82f6;
+  --accent-violet: #8b5cf6;
+  --accent-gold: #f5b942;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: #e2e8f0;
+  overflow-x: hidden;
+  letter-spacing: 0.008em;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060b19;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+/* Compositor-friendly animated mechanical neon wave border for question boxes */
+@keyframes wave-ring-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes wave-sine-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cover-aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -1.8%, 0) scale(1.06);
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panel-reveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cover-aurora {
+  animation: cover-aurora-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.question-wave-frame {
+  position: relative;
+  border-radius: 1.05rem;
+  padding: 1.5px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.14),
+    0 0 22px -6px rgba(34, 211, 238, 0.28),
+    0 0 32px -12px rgba(139, 92, 246, 0.26);
+  transition: box-shadow 0.2s ease;
+}
+
+.question-wave-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(34, 211, 238, 0.92) 0deg,
+    rgba(59, 130, 246, 0.85) 85deg,
+    rgba(139, 92, 246, 0.9) 170deg,
+    rgba(245, 185, 66, 0.8) 245deg,
+    rgba(59, 130, 246, 0.72) 305deg,
+    rgba(34, 211, 238, 0.92) 360deg
+  );
+  animation: wave-ring-rotate 11s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.question-wave-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.05rem - 1.5px);
+  background: linear-gradient(165deg, rgba(11, 19, 38, 0.99) 0%, rgba(8, 14, 30, 1) 100%);
+}
+
+.question-wave-track {
+  width: 200%;
+  animation: wave-sine-slide 6.5s linear infinite;
+  will-change: transform;
+}
+
+.question-wave-frame--active {
+  padding: 2px;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.3),
+    0 0 28px -4px rgba(34, 211, 238, 0.42),
+    0 0 38px -10px rgba(245, 185, 66, 0.24);
+}
+
+.question-wave-frame--active .question-wave-inner {
+  border-radius: calc(1.05rem - 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-wave-ring,
+  .question-wave-track,
+  .cover-aurora,
+  .animate-panel-reveal {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
